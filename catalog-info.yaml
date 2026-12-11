@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: horlaforge-devhub
+  title: HorlaForge Developer Hub
+  description: The self-service developer portal for the HorlaForge Internal Developer Platform.
+  annotations:
+    github.com/project-slug: Jahmeeu-Cloud/horlaforge-devhub
+spec:
+  type: website
+  owner: group:default/platform-team
+  lifecycle: experimental

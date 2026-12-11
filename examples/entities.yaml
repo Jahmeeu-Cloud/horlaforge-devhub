@@ -1,0 +1,39 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: horlaforge
+  title: HorlaForge
+  description: A self-service platform for modern engineering teams.
+spec:
+  owner: group:default/platform-team
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: horlaforge-platform
+  title: HorlaForge Platform
+  description: Terraform infrastructure and AWS platform configuration.
+  annotations:
+    github.com/project-slug: Jahmeeu-Cloud/horlaforge-platform
+spec:
+  type: infrastructure
+  lifecycle: experimental
+  owner: group:default/platform-team
+  system: horlaforge
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: horlaforge-gitops
+  title: HorlaForge GitOps
+  description: Kubernetes deployment configuration and ArgoCD GitOps workflows.
+  annotations:
+    github.com/project-slug: Jahmeeu-Cloud/horlaforge-gitops
+spec:
+  type: configuration
+  lifecycle: experimental
+  owner: group:default/platform-team
+  system: horlaforge
