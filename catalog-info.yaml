@@ -8,5 +8,6 @@ metadata:
     github.com/project-slug: Jahmeeu-Cloud/horlaforge-devhub
 spec:
   type: website
+  system: horlaforge
   owner: group:default/platform-team
   lifecycle: experimental
