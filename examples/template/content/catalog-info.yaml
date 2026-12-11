@@ -6,12 +6,12 @@ metadata:
   annotations:
     github.com/project-slug: ${{ values.githubProjectSlug | dump }}
     backstage.io/techdocs-ref: dir:.
+  tags:
+    - horlaforge
+    - nodejs
+    - service
 spec:
   type: service
   system: horlaforge
   owner: group:default/platform-team
   lifecycle: experimental
-  tags:
-    - horlaforge
-    - nodejs
-    - service
