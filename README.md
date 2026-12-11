@@ -27,7 +27,6 @@ HorlaForge Developer Hub is a working prototype of the HorlaForge Internal Devel
 
 The platform is being implemented and validated incrementally.
 
-
 ## Technology
 
 - Backstage

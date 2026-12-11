@@ -1,0 +1,59 @@
+name: HorlaForge Developer Hub CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devhub-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Developer Hub
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Verify Yarn version
+        run: |
+          node --version
+          yarn --version
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: TypeScript validation
+        run: yarn tsc
+
+      - name: Lint validation
+        run: yarn lint:all
+
+      - name: Prettier formatting validation
+        run: yarn prettier:check
+
+      - name: Automated tests
+        run: yarn test
+        env:
+          CI: true
+
+      - name: Build Developer Hub
+        run: yarn build:all

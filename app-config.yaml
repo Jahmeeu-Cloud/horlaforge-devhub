@@ -162,7 +162,6 @@ auth:
     guest: {}
   # to learn more about client id metadata documents
 
-
 scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
 

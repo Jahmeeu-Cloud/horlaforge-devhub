@@ -9,7 +9,7 @@ after(() => {
 });
 
 test('GET /health returns healthy status', async () => {
-  await new Promise((resolve) => server.listen(0, resolve));
+  await new Promise(resolve => server.listen(0, resolve));
 
   const address = server.address();
   const response = await fetch(`http://127.0.0.1:${address.port}/health`);
