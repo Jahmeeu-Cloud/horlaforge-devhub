@@ -20,6 +20,21 @@ jobs:
     name: Validate Developer Hub
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: horlaforge
+          POSTGRES_PASSWORD: horlaforge-test-password
+          POSTGRES_DB: backstage
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U horlaforge -d backstage"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -57,3 +72,47 @@ jobs:
 
       - name: Build Developer Hub
         run: yarn build:all
+
+      - name: Build backend package for Docker
+        run: yarn build:backend
+
+      - name: Build Developer Hub Docker image
+        run: yarn build-image
+
+      - name: Start Developer Hub container
+        run: |
+          docker run -d \
+            --name horlaforge-devhub-ci \
+            -p 7007:7007 \
+            -e POSTGRES_HOST=127.0.0.1 \
+            -e POSTGRES_PORT=5432 \
+            -e POSTGRES_USER=horlaforge \
+            -e POSTGRES_PASSWORD=horlaforge-test-password \
+            -e POSTGRES_DB=backstage \
+            backstage:latest
+
+      - name: Wait for Developer Hub frontend
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:7007/ > /dev/null; then
+              echo "Developer Hub frontend is responding."
+              exit 0
+            fi
+
+            echo "Waiting for Developer Hub... ($attempt/30)"
+            sleep 5
+          done
+
+          echo "Developer Hub failed to become ready."
+          docker logs horlaforge-devhub-ci
+          exit 1
+
+      - name: Verify Developer Hub container
+        if: always()
+        run: |
+          docker ps -a --filter name=horlaforge-devhub-ci
+          docker logs horlaforge-devhub-ci || true
+
+      - name: Stop Developer Hub container
+        if: always()
+        run: docker rm -f horlaforge-devhub-ci || true

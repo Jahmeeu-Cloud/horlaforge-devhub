@@ -1,0 +1,40 @@
+app:
+  baseUrl: http://localhost:17009
+
+backend:
+  baseUrl: http://localhost:17009
+  cors:
+    origin: http://localhost:17009
+  database:
+    client: better-sqlite3
+    connection:
+      directory: .backstage
+
+catalog:
+  locations:
+    # HorlaForge Developer Hub
+    - type: file
+      target: ./catalog-info.yaml
+
+    # HorlaForge example entities
+    - type: file
+      target: ./examples/entities.yaml
+
+    # Golden Path template
+    - type: file
+      target: ./examples/template/template.yaml
+      rules:
+        - allow: [Template]
+
+    # Organizational data
+    - type: file
+      target: ./examples/org.yaml
+      rules:
+        - allow: [User, Group]
+
+# Local smoke-test authentication only.
+# Do not enable guest authentication this way in production.
+auth:
+  providers:
+    guest:
+      dangerouslyAllowOutsideDevelopment: true
