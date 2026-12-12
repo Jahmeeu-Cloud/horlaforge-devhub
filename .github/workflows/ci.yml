@@ -83,8 +83,9 @@ jobs:
         run: |
           docker run -d \
             --name horlaforge-devhub-ci \
+            --add-host=host.docker.internal:host-gateway \
             -p 7007:7007 \
-            -e POSTGRES_HOST=127.0.0.1 \
+            -e POSTGRES_HOST=host.docker.internal \
             -e POSTGRES_PORT=5432 \
             -e POSTGRES_USER=horlaforge \
             -e POSTGRES_PASSWORD=horlaforge-test-password \
